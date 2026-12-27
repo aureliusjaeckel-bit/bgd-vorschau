@@ -1,0 +1,9 @@
+{
+  "audioUrl": "",
+  "titel": "Gottesdienst-Livestream",
+  "beschreibung": "Hören Sie den Gottesdienst live mit – als Audio-Übertragung.",
+  "zeiten": [
+    { "wochentag": 0, "von": "09:45", "bis": "12:00" }
+  ],
+  "immerAnzeigen": true
+}

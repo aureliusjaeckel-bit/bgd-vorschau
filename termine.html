@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termine &amp; Kundgebungen – Bibelgemeinde Dillenburg</title>
+  <meta name="description" content="Alle regelmäßigen Termine der Bibelgemeinde Dillenburg: Gottesdienst sonntags 10 Uhr, Bibelstunde und Jungschar/Jugendstunde – plus aktueller Kalender." />
+  <link rel="canonical" href="https://bibelgemeinde-dillenburg.de/termine" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bibelgemeinde Dillenburg" />
+  <meta property="og:title" content="Termine &amp; Kundgebungen – Bibelgemeinde Dillenburg" />
+  <meta property="og:description" content="Gottesdienst, Bibelstunde, Jungschar und Jugendstunde – alle regelmäßigen Termine auf einen Blick." />
+  <meta property="og:url" content="https://bibelgemeinde-dillenburg.de/termine" />
+  <meta property="og:image" content="https://bibelgemeinde-dillenburg.de/images/kontakt/gemeindehaus-aussen.jpg" />
+  <meta property="og:locale" content="de_DE" />
+
+  <link rel="icon" type="image/png" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo/logo.jpg" alt="Logo Bibelgemeinde Dillenburg" />
+        </a>
+      </div>
+      <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+      <nav class="hauptnavigation">
+        <ul>
+          <li><a href="index.html">Startseite</a></li>
+          <li><a href="wer-wir-sind.html">Wer wir sind</a></li>
+          <li><a href="termine.html" aria-current="page">Termine &amp; Kundgebungen</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="glaubensbekenntnis.html">Glaubensbekenntnis</a></li>
+          <li><a href="predigt-archiv.html">Predigt Archiv</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <h1 style="text-align:center;">Unsere regelmäßigen Veranstaltungen</h1>
+
+      <!-- Audio-Livestream: bleibt unsichtbar, solange in data/livestream.json keine
+           Stream-Adresse steht bzw. außerhalb der dort eingestellten Zeiten.
+           Logik: js/livestream.js -->
+      <section class="livestream" id="livestream" hidden></section>
+
+
+    
+
+      <article class="termin-karte">
+        <span class="termin-zeit">Sonntag, 10:00 Uhr</span>
+        <h2>Gottesdienst</h2>
+        <p>
+          Gemeinsamer Gottesdienst mit Gesang, Schriftlesung, Gebet und Predigt.
+          Während der Predigt findet die Kinderstunde statt (von 4–11 Jahre).
+        </p>
+      </article>
+
+      <article class="termin-karte">
+        <span class="termin-zeit">Mittwoch, 18:30 Uhr (alle 2 Wochen im Wechsel)</span>
+        <h2>Bibelstunde</h2>
+        <p>
+          Studium der Heiligen Schrift – Betrachtung von aktuellen Themen und
+          Glaubensgrundlagen aus Gottes Wort.
+        </p>
+      </article>
+
+      <article class="termin-karte">
+        <span class="termin-zeit">Freitag, 19:00 Uhr (alle 2 Wochen)</span>
+        <h2>Jungschar und Jugendstunde</h2>
+        <p>
+          Gemeinschaft zum Leben und Gottes Wort im Zentrum behalten. Wir möchten
+          uns austauschen und ins Gespräch kommen, um aktuelle Themen anzusprechen
+          und im Glauben zu wachsen.
+        </p>
+      </article>
+
+      <h2 style="text-align:center; margin-top:3rem;">Aktueller Kalender</h2>
+
+      <!--
+        Der Kalender wird aus Datenschutzgründen NICHT automatisch geladen:
+        Erst wenn Besucher auf den Button klicken, wird die Verbindung zu
+        ChurchTools hergestellt (siehe Datenschutzerklärung, Punkt 5).
+        Die Klick-Logik steht in js/termine.js.
+      -->
+      <div class="kalender-oeffner">
+        <button
+          type="button"
+          class="button kalender-toggle"
+          id="kalender-toggle"
+          aria-expanded="false"
+          aria-controls="kalender-wrapper"
+        >
+          <span class="kalender-toggle-text">ChurchTools Kalender aufklappen</span>
+          <span class="kalender-pfeil" aria-hidden="true">&#9662;</span>
+        </button>
+      </div>
+
+      <div class="kalender-wrapper" id="kalender-wrapper" hidden>
+        <iframe
+          width="100%"
+          height="800px"
+          style="border-width:0px"
+          data-src="https://bibelgemeinde-dillenburg.church.tools/?q=churchcal&embedded=true&viewname=calView#CalView/"
+          title="Terminkalender Bibelgemeinde Dillenburg"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Bibelgemeinde Dillenburg e.V. &middot; Blücherstraße 2 &middot; 35683 Dillenburg</p>
+    <p><a href="mailto:info@bibelgemeinde-dillenburg.de">info@bibelgemeinde-dillenburg.de</a></p>
+    <p class="footer-links">
+      <a href="impressum.html">Impressum</a> &middot;
+      <a href="datenschutz.html">Datenschutz</a>
+    </p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/termine.js"></script>
+  <script src="js/livestream.js"></script>
+</body>
+</html>

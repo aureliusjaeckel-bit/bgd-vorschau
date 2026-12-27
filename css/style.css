@@ -1,0 +1,1161 @@
+/* ==========================================================================
+   STYLE.CSS – Zentrales Stylesheet für die Webseite der Bibelgemeinde Dillenburg
+   
+   Diese eine Datei steuert das Aussehen ALLER Seiten (index.html, kontakt.html, ...).
+   Das ist der Vorteil gegenüber WordPress-Themes: Du siehst hier direkt jede Regel.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------
+   1) GRUNDEINSTELLUNGEN (gelten für die ganze Seite)
+   -------------------------------------------------------------------- */
+
+/* CSS-Variablen = "Merkzettel" für Farben. Wenn du später die Hauptfarbe
+   ändern willst, änderst du sie nur EINMAL hier – und sie ändert sich überall. */
+:root {
+  --farbe-primaer: #2c3e50;     /* dunkles Blaugrau – für Header/Fußzeile */
+  --farbe-akzent: #8a6d3b;      /* warmes Braun/Gold – für Links & Buttons */
+  --farbe-hintergrund: #ffffff;
+  --farbe-hintergrund-hell: #f7f5f2;
+  --farbe-text: #2b2b2b;
+  --farbe-text-hell: #ffffff;
+  --schriftart: "Georgia", "Times New Roman", serif; /* wirkt seriös/klassisch */
+  --schriftart-ui: "Segoe UI", Arial, sans-serif;     /* für Menü/Buttons */
+  --max-breite: 1000px; /* zentrale Inhaltsbreite, damit Zeilen nicht zu lang werden */
+}
+
+/* Box-sizing "border-box" sorgt dafür, dass Padding nicht die Breite eines
+   Elements sprengt. Das erspart später viele Kopfschmerzen. */
+* {
+  box-sizing: border-box;
+}
+
+/* Für Text, der nur für Suchmaschinen/Screenreader da sein soll, aber
+   visuell nicht auftauchen soll (z. B. die "unsichtbare" Haupt-Überschrift
+   auf der Startseite) – bewusst NICHT display:none, sonst ignorieren
+   Suchmaschinen und Screenreader den Inhalt komplett. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--schriftart);
+  color: var(--farbe-text);
+  /* Sehr dezenter Verlauf statt reinem Weiß: von Weiß oben links zu einem
+     leichten Warmgrau unten rechts. background-attachment: fixed sorgt
+     dafür, dass der Verlauf beim Scrollen "steht" statt sich zu wiederholen. */
+  background-color: var(--farbe-hintergrund-hell);
+  background-image: linear-gradient(160deg, #ffffff 0%, #f6f5f2 40%, #e7e4df 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+
+  /*
+    STICKY FOOTER: Der Footer soll auch dann am unteren Rand des
+    Bildschirms kleben, wenn eine Seite wenig Inhalt hat.
+    Trick: body wird zu einer senkrechten Flexbox über die volle
+    Bildschirmhöhe (min-height: 100vh), und .site-footer bekommt weiter
+    unten "margin-top: auto" – das schiebt ihn automatisch ganz nach unten.
+  */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Ein Wrapper, der Inhalte zentriert und links/rechts Luft lässt */
+.container {
+  max-width: var(--max-breite);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: var(--farbe-akzent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  font-family: var(--schriftart);
+  color: var(--farbe-primaer);
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------
+   2) HEADER (Logo + Navigation) – identisch auf jeder Seite
+   -------------------------------------------------------------------- */
+
+.site-header {
+  background-color: var(--farbe-hintergrund);
+  border-bottom: 1px solid #e5e1da;
+  padding: 20px 0;
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.site-titel {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.site-titel a {
+  color: var(--farbe-primaer);
+  text-decoration: none;
+}
+
+.logo img {
+  max-height: 90px;
+  width: auto;
+  display: block;
+}
+
+/* Navigation als horizontale Liste ohne Aufzählungspunkte */
+.hauptnavigation ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--schriftart-ui);
+  font-size: 0.95rem;
+}
+
+.hauptnavigation a {
+  color: var(--farbe-primaer);
+  font-weight: 600;
+}
+
+.hauptnavigation a.aktiv,
+.hauptnavigation a[aria-current="page"] {
+  color: var(--farbe-akzent);
+  border-bottom: 2px solid var(--farbe-akzent);
+}
+
+/* Der "Hamburger"-Button für Mobilgeräte – standardmäßig unsichtbar,
+   wird erst bei kleinen Bildschirmen (siehe Media Query unten) angezeigt */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 2px solid var(--farbe-primaer);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------
+   3) BIBELVERS-BEREICH (Startseite, unter dem Karussell)
+   -------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  background-color: var(--farbe-primaer);
+  color: var(--farbe-text-hell);
+  text-align: center;
+  padding: 55px 20px;
+}
+
+/* Der Vers-Text als Zitat, mittig, mit sehr dezentem Anführungszeichen davor */
+.hero blockquote {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+}
+
+/* Kleines, unaufdringliches Anführungszeichen über dem Vers – rein dekorativ */
+.hero blockquote::before {
+  content: "\201E"; /* deutsches öffnendes Anführungszeichen „ */
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--farbe-text-hell);
+  opacity: 0.35;
+  margin-bottom: 2px;
+}
+
+.hero-verstext {
+  display: block;
+  margin: 0;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 300;
+  opacity: 0.92;
+}
+
+/* Ruhige, kleine Quellenangabe ohne Großbuchstaben-Effekt */
+.hero cite {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-style: normal;
+  font-family: var(--schriftart-ui);
+  color: var(--farbe-text-hell);
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------
+   3b) HERO-KARUSSELL (Startseite): mehrere Folien, die durchgeklickt
+   werden können oder automatisch weiterlaufen.
+   -------------------------------------------------------------------- */
+
+/* Äußerer Rahmen: schneidet alles ab, was über den Rand hinausragt,
+   und ist so hoch wie eine Folie */
+.karussell {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--farbe-primaer);
+}
+
+/* Der "Schienen"-Container: enthält alle Folien nebeneinander.
+   JavaScript verschiebt diesen Container per transform, um zur
+   nächsten/vorherigen Folie zu wechseln (siehe js/karussell.js). */
+.karussell-schiene {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Jede einzelne Folie ist genau so breit wie das Karussell und liegt
+   nebeneinander (durch .karussell-schiene { display:flex }). Sie enthält
+   3 Ebenen übereinander: Hintergrund (Foto, weichgezeichnet), Abdunklung,
+   und ganz oben den eigentlichen Text/Button-Inhalt. */
+.karussell-folie {
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 90px 20px;
+  text-align: center;
+  color: var(--farbe-text-hell);
+  position: relative;
+  overflow: hidden; /* schneidet den vergrößerten, weichgezeichneten Rand ab */
+}
+
+/* EBENE 1: das Hintergrundfoto – bewusst leicht weichgezeichnet (blur) und
+   etwas vergrößert (scale), damit am Rand kein unscharfer weißer Streifen
+   entsteht. Dadurch wirkt die Folie ruhiger/edler und der Text bleibt
+   trotzdem gut lesbar, egal welches Foto verwendet wird. */
+.karussell-folie-hintergrund {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px);
+  transform: scale(1.1);
+  z-index: 0;
+}
+
+/* EBENE 2: ein dunkler Schleier über dem Hintergrundfoto, damit der Text
+   immer lesbar bleibt – unabhängig davon, wie hell das jeweilige Foto ist */
+.karussell-folie-abdunklung {
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 62, 80, 0.6);
+  z-index: 1;
+}
+
+/* EBENE 3: der eigentliche, lesbare Inhalt (liegt dank z-index ganz oben) */
+.karussell-folie-inhalt {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.karussell-folie-inhalt h2 {
+  color: var(--farbe-text-hell);
+  font-size: 1.8rem;
+  margin-top: 0;
+}
+
+.karussell-folie-inhalt p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+
+.karussell-folie-inhalt .button {
+  background-color: var(--farbe-akzent);
+}
+.karussell-folie-inhalt .button:hover {
+  background-color: #6f5730;
+}
+
+/* Pfeile links/rechts zum manuellen Wechseln */
+.karussell-pfeil {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+  font-size: 1.6rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+  line-height: 1;
+}
+.karussell-pfeil:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+.karussell-pfeil--links {
+  left: 15px;
+}
+.karussell-pfeil--rechts {
+  right: 15px;
+}
+
+/* Die kleinen Punkte unten zur Anzeige/Auswahl der aktuellen Folie */
+.karussell-punkte {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
+}
+.karussell-punkt {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.karussell-punkt.aktiv {
+  background: white;
+}
+
+/* --------------------------------------------------------------------
+   FUSSZEILEN-LINKS (Impressum / Datenschutz)
+   -------------------------------------------------------------------- */
+.footer-links {
+  margin-top: 8px;
+}
+.footer-links a {
+  margin: 0 8px;
+}
+
+/* --------------------------------------------------------------------
+   4) ALLGEMEINE INHALTS-BEREICHE
+   -------------------------------------------------------------------- */
+
+main {
+  padding: 50px 0;
+}
+
+section {
+  margin-bottom: 50px;
+}
+
+.section-hell {
+  background-color: var(--farbe-hintergrund-hell);
+  padding: 40px 0;
+  border-radius: 8px;
+}
+
+.bild-text-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.bild-text-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.bild-galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.bild-galerie img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Button-Optik für Links, die wie Buttons aussehen sollen */
+.button {
+  display: inline-block;
+  background-color: var(--farbe-akzent);
+  color: var(--farbe-text-hell);
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-family: var(--schriftart-ui);
+  font-weight: 600;
+}
+.button:hover {
+  background-color: var(--farbe-primaer);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------
+   4b) WER-WIR-SIND-SEITE: eigene kleine Abschnitte je Textabsatz
+   -------------------------------------------------------------------- */
+
+.wer-wir-sind-abschnitt {
+  padding: 25px 0;
+  border-bottom: 1px solid #e5e1da;
+  margin-bottom: 0;
+}
+.wer-wir-sind-abschnitt--letzter {
+  border-bottom: none;
+}
+.wer-wir-sind-abschnitt h3 {
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+/* --------------------------------------------------------------------
+   5) TERMINE-SEITE: Karten für regelmäßige Veranstaltungen
+   -------------------------------------------------------------------- */
+
+.termin-karte {
+  padding: 25px 0;
+  border-bottom: 1px solid #e5e1da;
+}
+.termin-karte:last-child {
+  border-bottom: none;
+}
+.termin-karte h2 {
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.termin-zeit {
+  display: inline-block;
+  font-family: var(--schriftart-ui);
+  font-weight: 600;
+  color: var(--farbe-akzent);
+  margin-bottom: 10px;
+}
+
+/* Button + Hinweistext zum Aufklappen des ChurchTools-Kalenders */
+.kalender-oeffner {
+  text-align: center;
+  margin-top: 15px;
+}
+.kalender-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.kalender-pfeil {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.kalender-toggle[aria-expanded="true"] .kalender-pfeil {
+  transform: rotate(180deg);
+}
+.kalender-hinweis {
+  max-width: 500px;
+  margin: 12px auto 0 auto;
+  font-size: 0.85rem;
+  color: #6b6b6b;
+}
+.kalender-wrapper {
+  margin-top: 25px;
+}
+
+/* --------------------------------------------------------------------
+   6) KONTAKT-SEITE
+   -------------------------------------------------------------------- */
+
+.kontakt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.kontakt-karte {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--farbe-hintergrund-hell);
+  border-radius: 8px;
+}
+.kontakt-karte img.icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+.kontakt-karte h3 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  font-family: var(--schriftart-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kontakt-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+.kontakt-fotos img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------
+   7) GLAUBENSBEKENNTNIS-SEITE: aufklappbare Abschnitte (Akkordeon)
+   -------------------------------------------------------------------- */
+
+.glaubens-intro {
+  max-width: 750px;
+  margin: 0 auto 40px auto;
+}
+
+details.glaubens-punkt {
+  border: 1px solid #e5e1da;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  padding: 0;
+  overflow: hidden;
+}
+
+details.glaubens-punkt summary {
+  cursor: pointer;
+  list-style: none; /* entfernt das Standard-Dreieck des Browsers */
+  padding: 18px 22px;
+  font-family: var(--schriftart-ui);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--farbe-primaer);
+  background-color: var(--farbe-hintergrund-hell);
+  position: relative;
+}
+
+/* Eigenes Plus/Minus-Symbol statt des Standard-Dreiecks */
+details.glaubens-punkt summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  font-size: 1.4rem;
+  color: var(--farbe-akzent);
+}
+details.glaubens-punkt[open] summary::after {
+  content: "–";
+}
+details.glaubens-punkt summary::-webkit-details-marker {
+  display: none; /* entfernt das Dreieck in Chrome/Safari */
+}
+
+.glaubens-inhalt {
+  padding: 20px 22px 28px 22px;
+}
+.glaubens-inhalt p {
+  margin: 0 0 16px 0;
+}
+.glaubens-inhalt .bibelstelle {
+  color: #6b6b6b;
+  font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------------------
+   8) PREDIGT-ARCHIV-SEITE
+   -------------------------------------------------------------------- */
+
+.youtube-hinweis {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--farbe-hintergrund-hell);
+  border-radius: 8px;
+  margin-bottom: 40px;
+}
+
+.predigt-kategorie h2 {
+  border-bottom: 2px solid var(--farbe-akzent);
+  padding-bottom: 8px;
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------
+   9) FUSSZEILE
+   -------------------------------------------------------------------- */
+
+.site-footer {
+  margin-top: auto; /* siehe Erklärung bei "body" oben: schiebt den Footer nach unten */
+  background-color: var(--farbe-primaer);
+  color: var(--farbe-text-hell);
+  text-align: center;
+  padding: 30px 20px;
+  font-family: var(--schriftart-ui);
+  font-size: 0.9rem;
+}
+.site-footer a {
+  color: #d8c9a3;
+}
+
+/* --------------------------------------------------------------------
+   10b) PREDIGT-ARCHIV: Filterleiste + Predigt-Karten
+   -------------------------------------------------------------------- */
+
+/* Die Filterleiste (Dropdown-Menüs + Suchfeld) über den Predigt-Karten */
+.predigt-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-end;
+  background-color: var(--farbe-hintergrund-hell);
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  font-family: var(--schriftart-ui);
+}
+
+.predigt-filter .feld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.predigt-filter label {
+  font-weight: 600;
+  color: var(--farbe-primaer);
+}
+
+.predigt-filter select,
+.predigt-filter input[type="search"] {
+  padding: 8px 10px;
+  border: 1px solid #d6d0c4;
+  border-radius: 6px;
+  font-family: var(--schriftart-ui);
+  font-size: 0.9rem;
+  min-width: 180px;
+}
+
+.predigt-filter button {
+  background: none;
+  border: 1px solid var(--farbe-akzent);
+  color: var(--farbe-akzent);
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-family: var(--schriftart-ui);
+  font-size: 0.85rem;
+  cursor: pointer;
+  height: fit-content;
+}
+.predigt-filter button:hover {
+  background-color: var(--farbe-akzent);
+  color: white;
+}
+
+/* Anzeige "X von Y Predigten" */
+.predigt-ergebnis-info {
+  font-family: var(--schriftart-ui);
+  font-size: 0.85rem;
+  color: #6b6b6b;
+  margin-bottom: 15px;
+}
+
+/* Das Karten-Raster für die Predigten */
+.predigt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.predigt-karte {
+  border: 1px solid #e5e1da;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--farbe-hintergrund);
+  transition: box-shadow 0.15s ease;
+}
+.predigt-karte:hover {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.predigt-karte-kopf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 0 16px;
+}
+
+.predigt-karte-kopf img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--farbe-hintergrund-hell);
+}
+
+.predigt-karte-prediger {
+  font-family: var(--schriftart-ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--farbe-primaer);
+}
+.predigt-karte-datum {
+  font-family: var(--schriftart-ui);
+  font-size: 0.78rem;
+  color: #8a8a8a;
+}
+
+.predigt-karte-body {
+  padding: 12px 16px 20px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.predigt-karte-body h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.predigt-karte-bibelstelle {
+  font-family: var(--schriftart-ui);
+  font-size: 0.85rem;
+  color: var(--farbe-akzent);
+  font-weight: 600;
+}
+
+.predigt-reihe-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--farbe-hintergrund-hell);
+  color: var(--farbe-primaer);
+  font-family: var(--schriftart-ui);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-decoration: none;
+}
+.predigt-reihe-badge:hover {
+  background-color: var(--farbe-akzent);
+  color: white;
+  text-decoration: none;
+}
+
+/* Aktionen unten in der Predigt-Karte (Predigt ansehen / Audio / Präsentation):
+   gleicher Stil wie der Textlink "Predigt ansehen →", immer am unteren
+   Kartenrand. Fehlende Links werden per JavaScript als unsichtbare Zeile
+   angelegt, damit die Zeilen in allen Karten auf derselben Höhe stehen. */
+.predigt-karte-aktionen {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.predigt-aktion {
+  font-family: var(--schriftart-ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.predigt-aktion--leer {
+  visibility: hidden;
+}
+
+.livestream-player audio {
+  width: 100%;
+  margin-top: 4px;
+}
+.livestream-meldung {
+  font-family: var(--schriftart-ui);
+  font-size: 0.85rem;
+  color: #8a2b2b;
+  margin: 6px 0 0 0;
+}
+
+/* Livestream-Block (Startseite + Termine) */
+.livestream {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 22px 24px;
+  border: 1px solid #e5e1da;
+  border-left: 5px solid var(--farbe-akzent);
+  border-radius: 10px;
+  background-color: var(--farbe-hintergrund);
+  text-align: center;
+}
+.livestream h2 {
+  margin: 0 0 6px 0;
+  font-size: 1.3rem;
+}
+.livestream-badge {
+  display: inline-block;
+  font-family: var(--schriftart-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: #b3261e;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+.livestream p {
+  margin: 0 0 14px 0;
+}
+.livestream-hinweis {
+  font-family: var(--schriftart-ui);
+  font-size: 0.8rem;
+  color: #6b6b6b;
+  margin: 12px 0 0 0;
+}
+.livestream .button {
+  border: 0;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.keine-treffer {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b6b6b;
+  font-family: var(--schriftart-ui);
+}
+
+.mehr-laden-wrapper {
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------
+   10c) ADMIN-FORMULAR (admin.html) zum Anlegen neuer Predigten
+   -------------------------------------------------------------------- */
+
+.admin-hinweis {
+  background-color: #fff6e0;
+  border: 1px solid #eaddb2;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+}
+
+.admin-formular {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  background-color: var(--farbe-hintergrund-hell);
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.admin-formular .feld-breit {
+  grid-column: 1 / -1;
+}
+
+.admin-formular label {
+  display: block;
+  font-family: var(--schriftart-ui);
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  color: var(--farbe-primaer);
+}
+
+.admin-formular input,
+.admin-formular select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d6d0c4;
+  border-radius: 6px;
+  font-family: var(--schriftart-ui);
+  font-size: 0.95rem;
+}
+
+.admin-formular .admin-buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-formular button {
+  font-family: var(--schriftart-ui);
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-primaer {
+  background-color: var(--farbe-akzent);
+  color: white;
+}
+.btn-primaer:hover {
+  background-color: var(--farbe-primaer);
+}
+
+.btn-sekundaer {
+  background-color: transparent;
+  border: 1px solid var(--farbe-primaer) !important;
+  color: var(--farbe-primaer);
+}
+.btn-sekundaer:hover {
+  background-color: var(--farbe-primaer);
+  color: white;
+}
+
+.admin-liste {
+  border: 1px solid #e5e1da;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.admin-liste-eintrag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid #e5e1da;
+  font-family: var(--schriftart-ui);
+  font-size: 0.9rem;
+  gap: 10px;
+}
+.admin-liste-eintrag:last-child {
+  border-bottom: none;
+}
+.admin-liste-eintrag:nth-child(even) {
+  background-color: var(--farbe-hintergrund-hell);
+}
+
+.admin-liste-eintrag button {
+  background: none;
+  border: none;
+  color: #b23b3b;
+  cursor: pointer;
+  font-family: var(--schriftart-ui);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------
+   11) BIBELSTELLEN-TOOLTIP (Glaubensbekenntnis-Seite)
+   Jede einzelne Bibelstellen-Angabe (z.B. "Hebräer 13,8") ist ein
+   <span class="bibelstelle-ref">. Beim Überfahren mit der Maus erscheint
+   ein kleiner Hinweis; ein Klick öffnet ein kleines Pop-up-Fenster mit dem
+   echten Vers nach der Schlachter-2000-Übersetzung (siehe js/bibelstellen-tooltip.js).
+   -------------------------------------------------------------------- */
+
+.bibelstelle-ref {
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--farbe-akzent);
+}
+.bibelstelle-ref:hover,
+.bibelstelle-ref:focus {
+  color: var(--farbe-akzent);
+  outline: none;
+}
+
+/* Der kleine Hinweis-Kasten, der beim Hovern/Fokussieren erscheint */
+.bibel-tooltip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 260px;
+  background-color: var(--farbe-primaer);
+  color: var(--farbe-text-hell);
+  font-family: var(--schriftart-ui);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  padding: 10px 14px;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none; /* Maus "fällt durch" den Tooltip hindurch */
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.bibel-tooltip.sichtbar {
+  opacity: 1;
+  transform: translateY(0);
+}
+.bibel-tooltip strong {
+  color: #f0e4c8;
+}
+
+/* Der dunkle Hintergrund, der beim Öffnen des Fensters die restliche
+   Seite abdunkelt (klassisches "Modal"-Muster) */
+.bibel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  /* standardmäßig unsichtbar und nicht klickbar */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease;
+}
+.bibel-modal-overlay.sichtbar {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Das eigentliche kleine Fenster in der Mitte */
+.bibel-modal-fenster {
+  position: relative;
+  background-color: var(--farbe-hintergrund);
+  border-radius: 10px;
+  max-width: 420px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 30px 28px 26px 28px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.bibel-modal-schliessen {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #999;
+  cursor: pointer;
+  padding: 4px;
+}
+.bibel-modal-schliessen:hover {
+  color: var(--farbe-primaer);
+}
+
+.bibel-modal-titel {
+  margin: 0 20px 2px 0;
+  font-size: 1.2rem;
+}
+
+.bibel-modal-uebersetzung {
+  margin: 0 0 16px 0;
+  font-family: var(--schriftart-ui);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--farbe-akzent);
+}
+
+.bibel-modal-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Solange noch kein Text hinterlegt ist: dezenter Hinweistext statt Bibelvers */
+.bibel-modal-text.bibel-modal-platzhalter {
+  color: #8a8a8a;
+  font-style: italic;
+  font-size: 0.9rem;
+  font-family: var(--schriftart-ui);
+}
+
+/* --------------------------------------------------------------------
+   10) RESPONSIVE / MOBILGERÄTE
+   Alles innerhalb von "@media" gilt nur, wenn der Bildschirm schmaler
+   als 780px ist (also Handys/kleine Tablets).
+   -------------------------------------------------------------------- */
+
+@media (max-width: 780px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .hauptnavigation {
+    display: none;        /* Menü standardmäßig versteckt auf Mobilgeräten */
+    width: 100%;
+    order: 3;
+  }
+
+  .hauptnavigation.offen {
+    display: block;        /* wird per JavaScript (script.js) umgeschaltet */
+  }
+
+  .hauptnavigation ul {
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 15px;
+  }
+
+  .bild-text-grid {
+    grid-template-columns: 1fr; /* Bild & Text untereinander statt nebeneinander */
+  }
+
+  .hero {
+    padding: 60px 15px;
+  }
+
+  .karussell-folie {
+    padding: 60px 15px 70px 15px;
+  }
+  .karussell-folie-inhalt h2 {
+    font-size: 1.4rem;
+  }
+  /* Zusätzlicher Innenabstand links/rechts, damit mehrzeiliger Text nicht
+     unter die Vor-/Zurück-Pfeile läuft (die Pfeile liegen fix bei 15px vom
+     Rand und sind 38px breit) */
+  .karussell-folie-inhalt {
+    padding: 0 32px;
+  }
+  .karussell-pfeil {
+    width: 38px;
+    height: 38px;
+    font-size: 1.3rem;
+  }
+
+  .hero-verstext {
+    font-size: 1.15rem;
+  }
+
+  .admin-formular {
+    grid-template-columns: 1fr; /* Formularfelder auf dem Handy untereinander */
+  }
+
+  .predigt-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .predigt-filter select,
+  .predigt-filter input[type="search"] {
+    min-width: 0;
+    width: 100%;
+  }
+}

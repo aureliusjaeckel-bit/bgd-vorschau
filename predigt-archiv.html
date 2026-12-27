@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predigt Archiv – Bibelgemeinde Dillenburg</title>
+  <meta name="description" content="Predigt-Archiv der Bibelgemeinde Dillenburg – vergangene Predigten nach Prediger, Thema und Bibelstelle filterbar, viele davon als YouTube-Video." />
+  <link rel="canonical" href="https://bibelgemeinde-dillenburg.de/predigt-archiv" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bibelgemeinde Dillenburg" />
+  <meta property="og:title" content="Predigt Archiv – Bibelgemeinde Dillenburg" />
+  <meta property="og:description" content="Vergangene Predigten nach Prediger, Thema und Bibelstelle filterbar, viele davon als YouTube-Video." />
+  <meta property="og:url" content="https://bibelgemeinde-dillenburg.de/predigt-archiv" />
+  <meta property="og:image" content="https://bibelgemeinde-dillenburg.de/images/logo/logo.jpg" />
+  <meta property="og:locale" content="de_DE" />
+
+  <link rel="icon" type="image/png" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo/logo.jpg" alt="Logo Bibelgemeinde Dillenburg" />
+        </a>
+      </div>
+      <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+      <nav class="hauptnavigation">
+        <ul>
+          <li><a href="index.html">Startseite</a></li>
+          <li><a href="wer-wir-sind.html">Wer wir sind</a></li>
+          <li><a href="termine.html">Termine &amp; Kundgebungen</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="glaubensbekenntnis.html">Glaubensbekenntnis</a></li>
+          <li><a href="predigt-archiv.html" aria-current="page">Predigt Archiv</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <h1 style="text-align:center;">Predigt Archiv</h1>
+      <p style="text-align:center; max-width:650px; margin:0 auto 30px auto;">
+        Entdecken Sie inspirierende Predigtreihen, spannende Themen, lebendige
+        Bibelstunden und praxisnahe Verkündigung! Alle Predigten gibt es auch
+        gesammelt auf unserem
+        <a href="https://www.youtube.com/@Bibelgemeinde-dbg" target="_blank" rel="noopener">YouTube-Kanal</a>.
+      </p>
+      <p style="text-align:center; margin:0 auto 30px auto;">
+        <a class="button" href="https://stream.bibelgemeinde-dillenburg.de/">Zum Audio-Livestream</a>
+      </p>
+
+      <!--
+        FILTERLEISTE
+        Die <option>-Listen für Prediger und Predigtreihe werden NICHT hier von Hand
+        gepflegt, sondern automatisch von js/predigt-archiv.js aus der Datei
+        data/predigten.json erzeugt. Du musst hier also nichts ändern, wenn ein
+        neuer Prediger dazukommt.
+      -->
+      <div class="predigt-filter">
+
+        <div class="feld">
+          <label for="filter-prediger">Prediger</label>
+          <select id="filter-prediger">
+            <option value="">Alle Prediger</option>
+            <!-- wird per JavaScript befüllt -->
+          </select>
+        </div>
+
+        <div class="feld">
+          <label for="filter-reihe">Predigtreihe</label>
+          <select id="filter-reihe">
+            <option value="">Alle Predigtreihen</option>
+            <!-- wird per JavaScript befüllt -->
+          </select>
+        </div>
+
+        <div class="feld" style="flex:1;">
+          <label for="predigt-suche">Suche (Titel oder Bibelstelle)</label>
+          <input type="search" id="predigt-suche" placeholder="z. B. Markus oder Vertrauen" />
+        </div>
+
+        <button type="button" id="filter-zuruecksetzen">Filter zurücksetzen</button>
+      </div>
+
+      <p class="predigt-ergebnis-info" id="predigt-ergebnis-info"></p>
+
+      <!-- Hier werden die Predigt-Karten per JavaScript eingefügt -->
+      <div class="predigt-grid" id="predigt-grid">
+        <p class="keine-treffer">Predigten werden geladen …</p>
+      </div>
+
+      <div class="mehr-laden-wrapper">
+        <button type="button" id="mehr-laden" class="button" style="display:none;">
+          Weitere Predigten laden
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Bibelgemeinde Dillenburg e.V. &middot; Blücherstraße 2 &middot; 35683 Dillenburg</p>
+    <p><a href="mailto:info@bibelgemeinde-dillenburg.de">info@bibelgemeinde-dillenburg.de</a></p>
+    <p class="footer-links">
+      <a href="impressum.html">Impressum</a> &middot;
+      <a href="datenschutz.html">Datenschutz</a>
+    </p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/predigt-archiv.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bibelgemeinde Dillenburg</title>
+  <meta name="description" content="Bibelgemeinde Dillenburg – bibeltreue, freie Gemeinde in Dillenburg. Gottesdienst, Bibelstunde und Jungschar. Herzlich willkommen, egal ob suchend oder gläubig." />
+  <link rel="canonical" href="https://bibelgemeinde-dillenburg.de/" />
+
+  <!-- Vorschau-Kärtchen, wenn der Link z. B. bei WhatsApp/Facebook geteilt wird -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bibelgemeinde Dillenburg" />
+  <meta property="og:title" content="Bibelgemeinde Dillenburg" />
+  <meta property="og:description" content="Bibeltreue, freie Gemeinde in Dillenburg. Gottesdienst, Bibelstunde und Jungschar. Herzlich willkommen." />
+  <meta property="og:url" content="https://bibelgemeinde-dillenburg.de/" />
+  <meta property="og:image" content="https://bibelgemeinde-dillenburg.de/images/wer-wir-sind/gemeinde-gottesdienst.jpg" />
+  <meta property="og:locale" content="de_DE" />
+
+  <link rel="icon" type="image/png" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Verweis auf unser zentrales Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Strukturierte Daten für Google (u. a. Grundlage für Google Maps/Suche):
+       beschreibt uns als Gemeinde mit Adresse und Kontaktdaten. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    "name": "Bibelgemeinde Dillenburg",
+    "url": "https://bibelgemeinde-dillenburg.de/",
+    "logo": "https://bibelgemeinde-dillenburg.de/images/logo/logo.jpg",
+    "image": "https://bibelgemeinde-dillenburg.de/images/kontakt/gemeindehaus-aussen.jpg",
+    "email": "info@bibelgemeinde-dillenburg.de",
+    "telephone": "+49-2771-2201636",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Blücherstraße 2",
+      "postalCode": "35683",
+      "addressLocality": "Dillenburg",
+      "addressRegion": "Hessen",
+      "addressCountry": "DE"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Für Google/Screenreader: das eigentliche "Hauptthema" der Seite als H1.
+       Bleibt unsichtbar (siehe .sr-only in style.css), damit sich am Design
+       nichts ändert – das Karussell-h2 direkt darunter bleibt die sichtbare
+       Überschrift. -->
+  <h1 class="sr-only">Bibelgemeinde Dillenburg – Freie, bibeltreue Gemeinde in Dillenburg</h1>
+
+  <!-- ======================= HEADER (Logo + Navigation) ======================= -->
+  <header class="site-header">
+    <div class="container">
+
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo/logo.jpg" alt="Logo Bibelgemeinde Dillenburg" />
+        </a>
+      </div>
+
+      <!-- Button, der nur auf dem Handy sichtbar ist (siehe style.css) -->
+      <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+
+      <nav class="hauptnavigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Startseite</a></li>
+          <li><a href="wer-wir-sind.html">Wer wir sind</a></li>
+          <li><a href="termine.html">Termine &amp; Kundgebungen</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="glaubensbekenntnis.html">Glaubensbekenntnis</a></li>
+          <li><a href="predigt-archiv.html">Predigt Archiv</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ======================= KARUSSELL (Startseite) =======================
+       Jede Folie ist ein eigener <div class="karussell-folie">. Willst du eine
+       neue Folie hinzufügen: einfach einen weiteren Folie-Block kopieren und
+       einfügen (egal an welcher Stelle) – die Punkte unten passen sich
+       automatisch an (siehe js/karussell.js).
+
+       AUFBAU EINER FOLIE (3 Ebenen übereinander):
+       1) .karussell-folie-hintergrund  -> das Foto, leicht weichgezeichnet (Blur)
+       2) .karussell-folie-abdunklung   -> ein dunkler Schleier, damit der Text lesbar bleibt
+       3) .karussell-folie-inhalt       -> Überschrift, Text und Button, ganz oben
+       Das Hintergrundbild jeder Folie wird per style="background-image:..."
+       am .karussell-folie-hintergrund gesetzt.
+  -->
+  <section class="karussell">
+    <div class="karussell-schiene">
+
+      <!-- Folie 1: aktueller Willkommens-Text -> Verlinkung zu "Wer wir sind" -->
+      <div class="karussell-folie">
+        <div class="karussell-folie-hintergrund" style="background-image: url('images/wer-wir-sind/gemeinde-gottesdienst.jpg');"></div>
+        <div class="karussell-folie-abdunklung"></div>
+        <div class="karussell-folie-inhalt">
+          <h2>Herzlich Willkommen</h2>
+          <p>
+            Wir sind die Bibelgemeinde Dillenburg – aus einem Hauskreis entstanden,
+            mit dem Wort Gottes und dem Herrn Jesus Christus im Mittelpunkt unseres
+            Glaubens und Handelns.
+          </p>
+          <a class="button" href="wer-wir-sind.html">Mehr über uns erfahren</a>
+        </div>
+      </div>
+
+      <!-- Folie 2: Verlinkung zu Termine & Kundgebungen -->
+      <div class="karussell-folie">
+        <div class="karussell-folie-hintergrund" style="background-image: url('images/kontakt/gemeindehaus-aussen.jpg');"></div>
+        <div class="karussell-folie-abdunklung"></div>
+        <div class="karussell-folie-inhalt">
+          <h2>Termine &amp; Kundgebungen</h2>
+          <p>
+            Von Gottesdienst über Bibelstunde bis Jungschar – hier finden Sie
+            alle regelmäßigen Veranstaltungen unserer Gemeinde auf einen Blick.
+          </p>
+          <a class="button" href="termine.html">Zu den Terminen</a>
+        </div>
+      </div>
+
+      <!--
+        Folie 3: PLATZHALTER zum Selbstgestalten.
+        Diese Folie ist absichtlich als HTML-Kommentar eingefügt, damit sie
+        NICHT im Karussell erscheint, bis du sie fertig gestaltet hast.
+
+        SO AKTIVIERST DU SIE:
+        1) Die Kommentar-Start-Zeichen ganz oben in diesem Block entfernen
+           (die 4 Zeichen: kleiner als, Ausrufezeichen, Bindestrich, Bindestrich)
+        2) Die Kommentar-Ende-Zeichen ganz unten in diesem Block entfernen
+           (die 3 Zeichen: Bindestrich, Bindestrich, größer als)
+        3) Bild, Überschrift, Text und Link-Ziel (href) nach Wunsch anpassen
+
+        <div class="karussell-folie">
+          <div class="karussell-folie-hintergrund" style="background-image: url('images/DEIN-BILD.jpg');"></div>
+          <div class="karussell-folie-abdunklung"></div>
+          <div class="karussell-folie-inhalt">
+            <h2>Deine Überschrift</h2>
+            <p>Dein eigener Text für diese Folie.</p>
+            <a class="button" href="deine-seite.html">Dein Link-Text</a>
+          </div>
+        </div>
+      -->
+
+    </div>
+
+    <!-- Pfeile zum manuellen Vor-/Zurückblättern -->
+    <button type="button" class="karussell-pfeil karussell-pfeil--links" aria-label="Vorherige Folie">&#10094;</button>
+    <button type="button" class="karussell-pfeil karussell-pfeil--rechts" aria-label="Nächste Folie">&#10095;</button>
+
+    <!-- Die Punkte unten werden automatisch per JavaScript erzeugt -->
+    <div class="karussell-punkte"></div>
+  </section>
+
+  <!-- Audio-Livestream: bleibt unsichtbar, solange in data/livestream.json keine
+       Stream-Adresse steht bzw. außerhalb der dort eingestellten Zeiten.
+       Logik: js/livestream.js -->
+  <section class="livestream" id="livestream" hidden></section>
+
+  <!-- ======================= BIBELVERS unter dem Karussell ======================= -->
+  <section class="hero">
+    <blockquote>
+      <span class="hero-verstext">Das Gras ist verdorrt, die Blume ist abgefallen; aber das Wort unseres Gottes bleibt in Ewigkeit!“</span>
+      <cite>Jesaja 40,8</cite>
+    </blockquote>
+  </section>
+
+  <!-- ======================= FUSSZEILE ======================= -->
+  <footer class="site-footer">
+    <p>Bibelgemeinde Dillenburg e.V. &middot; Blücherstraße 2 &middot; 35683 Dillenburg</p>
+    <p><a href="mailto:info@bibelgemeinde-dillenburg.de">info@bibelgemeinde-dillenburg.de</a></p>
+    <p class="footer-links">
+      <a href="impressum.html">Impressum</a> &middot;
+      <a href="datenschutz.html">Datenschutz</a>
+    </p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/karussell.js"></script>
+  <script src="js/livestream.js"></script>
+</body>
+</html>
